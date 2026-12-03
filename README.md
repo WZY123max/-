@@ -93,13 +93,25 @@ npm run dev
 浏览器访问 `http://localhost:5173`（Vite 已配置 `/api` 代理到后端 8080，无需额外跨域配置）。
 
 ### 4. 默认账号
-
 | 账号 | 密码 | 角色 | 说明 |
 |---|---|---|---|
 | admin | 123456 | 系统管理员 | 全部功能 |
 | reader01 / reader02 / reader03 | 123456 | 读者 | 借阅演示数据 |
 
 密码使用 BCrypt 加密存储，数据库中不保存明文。
+
+### 5. 无 PostgreSQL 时的演示模式
+
+如果暂时没有启动 ServBay（或没有 PostgreSQL 环境），可以用内置的 `demo` profile 以 H2 内存库（PostgreSQL 兼容模式）快速启动，界面与功能完全一致：
+
+```bash
+cd backend
+mvn spring-boot:run -Dspring-boot.run.profiles=demo
+```
+
+- 内存库启动时自动执行 `resources/db/h2-schema.sql` 与 `h2-data.sql`，**每次重启数据重置**；
+- 该模式仅用于本地演示与截图，**正式提交的数据以 PostgreSQL 为准**，`application.yml` 默认仍是 PostgreSQL；
+- `docs/screenshots/` 下的九张界面截图即由该模式生成。
 
 ---
 

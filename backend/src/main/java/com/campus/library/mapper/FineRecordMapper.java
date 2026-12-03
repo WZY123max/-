@@ -26,9 +26,9 @@ public interface FineRecordMapper extends BaseMapper<FineRecord> {
                     and f.pay_status = #{payStatus}
                 </if>
                 <if test="keyword != null and keyword != ''">
-                    and (u.real_name like concat('%', #{keyword}, '%')
-                         or u.card_no like concat('%', #{keyword}, '%')
-                         or b.title like concat('%', #{keyword}, '%'))
+                    and (u.real_name like '%' || #{keyword} || '%'
+                         or u.card_no like '%' || #{keyword} || '%'
+                         or b.title like '%' || #{keyword} || '%')
                 </if>
             </where>
             order by f.create_time desc

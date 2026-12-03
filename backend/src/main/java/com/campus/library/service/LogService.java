@@ -1,7 +1,8 @@
-package com.campus.library.common;
+package com.campus.library.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.campus.library.common.PageResult;
 import com.campus.library.entity.SysLog;
 import com.campus.library.mapper.SysLogMapper;
 import org.springframework.stereotype.Service;

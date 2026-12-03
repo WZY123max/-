@@ -15,13 +15,13 @@
     </div>
 
     <el-table v-loading="loading" :data="rows" border stripe>
-      <el-table-column prop="isbn" label="ISBN" width="140" />
-      <el-table-column prop="title" label="书名" min-width="200" show-overflow-tooltip />
-      <el-table-column prop="author" label="作者" width="140" show-overflow-tooltip />
-      <el-table-column prop="categoryName" label="分类" width="120" />
-      <el-table-column prop="publisher" label="出版社" width="160" show-overflow-tooltip />
-      <el-table-column prop="location" label="馆藏位置" width="120" />
-      <el-table-column label="可借 / 总数" width="110" align="center">
+      <el-table-column prop="isbn" label="ISBN" width="150" />
+      <el-table-column prop="title" label="书名" min-width="170" show-overflow-tooltip />
+      <el-table-column prop="author" label="作者" width="115" show-overflow-tooltip />
+      <el-table-column prop="categoryName" label="分类" width="115" />
+      <el-table-column prop="publisher" label="出版社" width="130" show-overflow-tooltip />
+      <el-table-column prop="location" label="馆藏位置" width="110" />
+      <el-table-column label="可借 / 总数" width="100" align="center">
         <template #default="{ row }">
           <span :style="{ color: row.availableCopies > 0 ? '#67c23a' : '#f56c6c' }">
             {{ row.availableCopies }}
@@ -29,14 +29,14 @@
           / {{ row.totalCopies }}
         </template>
       </el-table-column>
-      <el-table-column label="状态" width="90" align="center">
+      <el-table-column label="状态" width="80" align="center">
         <template #default="{ row }">
           <el-tag :type="row.status === '0' ? 'success' : 'info'" size="small">
             {{ row.status === '0' ? '在架' : '下架' }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="操作" width="150" fixed="right">
+      <el-table-column label="操作" width="120" fixed="right">
         <template #default="{ row }">
           <el-button link type="primary" @click="openDialog(row)">编辑</el-button>
           <el-button link type="danger" @click="remove(row)">删除</el-button>

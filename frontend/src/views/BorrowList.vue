@@ -73,14 +73,14 @@
         </div>
 
         <el-table v-loading="loading" :data="rows" border stripe>
-          <el-table-column prop="borrowNo" label="借阅单号" width="180" />
-          <el-table-column prop="bookTitle" label="书名" min-width="180" show-overflow-tooltip />
-          <el-table-column prop="userName" label="读者" width="110" />
-          <el-table-column prop="cardNo" label="借阅证号" width="120" />
-          <el-table-column prop="borrowDate" label="借出日期" width="110" />
-          <el-table-column prop="dueDate" label="应还日期" width="110" />
-          <el-table-column prop="returnDate" label="归还日期" width="110" />
-          <el-table-column label="剩余天数" width="100" align="center">
+          <el-table-column prop="borrowNo" label="借阅单号" width="200" />
+          <el-table-column prop="bookTitle" label="书名" min-width="140" show-overflow-tooltip />
+          <el-table-column prop="userName" label="读者" width="90" />
+          <el-table-column prop="cardNo" label="借阅证号" width="105" />
+          <el-table-column prop="borrowDate" label="借出日期" width="105" />
+          <el-table-column prop="dueDate" label="应还日期" width="105" />
+          <el-table-column prop="returnDate" label="归还日期" width="105" />
+          <el-table-column label="剩余天数" width="85" align="center">
             <template #default="{ row }">
               <span v-if="row.status === 'RETURNED'" style="color: #909399">—</span>
               <el-tag v-else :type="row.remainDays < 0 ? 'danger' : row.remainDays <= 3 ? 'warning' : 'success'" size="small">
@@ -88,12 +88,12 @@
               </el-tag>
             </template>
           </el-table-column>
-          <el-table-column label="状态" width="100" align="center">
+          <el-table-column label="状态" width="85" align="center">
             <template #default="{ row }">
               <el-tag :type="statusType(row.status)" size="small">{{ statusText(row.status) }}</el-tag>
             </template>
           </el-table-column>
-          <el-table-column label="操作" width="150" fixed="right">
+          <el-table-column label="操作" width="110" fixed="right">
             <template #default="{ row }">
               <template v-if="row.status !== 'RETURNED'">
                 <el-button link type="primary" @click="doReturn(row)">归还</el-button>

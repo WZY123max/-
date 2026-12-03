@@ -9,21 +9,21 @@
     </div>
 
     <el-table v-loading="loading" :data="rows" border stripe>
-      <el-table-column prop="createTime" label="操作时间" width="170" />
-      <el-table-column prop="username" label="操作人" width="110" />
-      <el-table-column prop="module" label="模块" width="120" />
-      <el-table-column prop="operation" label="操作" width="150" />
-      <el-table-column prop="method" label="接口方法" min-width="220" show-overflow-tooltip />
-      <el-table-column prop="ip" label="IP" width="130" />
-      <el-table-column prop="costMs" label="耗时(ms)" width="100" align="center" />
-      <el-table-column label="结果" width="90" align="center">
+      <el-table-column prop="createTime" label="操作时间" width="175" />
+      <el-table-column prop="username" label="操作人" width="100" />
+      <el-table-column prop="module" label="模块" width="110" />
+      <el-table-column prop="operation" label="操作" width="130" />
+      <el-table-column prop="method" label="接口方法" min-width="150" show-overflow-tooltip />
+      <el-table-column prop="ip" label="IP" width="125" />
+      <el-table-column prop="costMs" label="耗时(ms)" width="90" align="center" />
+      <el-table-column label="结果" width="80" align="center">
         <template #default="{ row }">
           <el-tag :type="row.result === '0' ? 'success' : 'danger'" size="small">
             {{ row.result === '0' ? '成功' : '失败' }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column prop="params" label="请求参数" min-width="220" show-overflow-tooltip />
+      <el-table-column prop="params" label="请求参数" min-width="150" show-overflow-tooltip />
     </el-table>
 
     <div class="pager">

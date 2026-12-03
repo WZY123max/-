@@ -10,30 +10,30 @@
     </div>
 
     <el-table v-loading="loading" :data="rows" border stripe>
-      <el-table-column prop="borrowNo" label="借阅单号" width="180" />
-      <el-table-column prop="bookTitle" label="书名" min-width="180" show-overflow-tooltip />
-      <el-table-column prop="userName" label="读者" width="110" />
-      <el-table-column prop="cardNo" label="借阅证号" width="120" />
-      <el-table-column prop="overdueDays" label="逾期天数" width="100" align="center" />
-      <el-table-column label="罚金（元）" width="110" align="center">
+      <el-table-column prop="borrowNo" label="借阅单号" width="200" />
+      <el-table-column prop="bookTitle" label="书名" min-width="140" show-overflow-tooltip />
+      <el-table-column prop="userName" label="读者" width="90" />
+      <el-table-column prop="cardNo" label="借阅证号" width="105" />
+      <el-table-column prop="overdueDays" label="逾期天数" width="90" align="center" />
+      <el-table-column label="罚金（元）" width="95" align="center">
         <template #default="{ row }">
           <span style="color: #f56c6c; font-weight: 600">{{ Number(row.amount).toFixed(2) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="计费规则" width="110" align="center">
+      <el-table-column label="计费规则" width="95" align="center">
         <template #default="{ row }">
           <el-tag size="small" type="info">{{ row.ruleCode === 'CAPPED' ? '封顶' : '按天' }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="缴纳状态" width="110" align="center">
+      <el-table-column label="缴纳状态" width="95" align="center">
         <template #default="{ row }">
           <el-tag :type="row.payStatus === '1' ? 'success' : 'danger'" size="small">
             {{ row.payStatus === '1' ? '已缴纳' : '未缴纳' }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column prop="payTime" label="缴纳时间" width="170" />
-      <el-table-column label="操作" width="110" fixed="right">
+      <el-table-column prop="payTime" label="缴纳时间" width="150" />
+      <el-table-column label="操作" width="95" fixed="right">
         <template #default="{ row }">
           <el-button v-if="row.payStatus !== '1'" link type="primary" @click="pay(row)">登记缴纳</el-button>
           <span v-else style="color: #c0c4cc">已结清</span>

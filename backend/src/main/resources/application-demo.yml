@@ -1,0 +1,19 @@
+# 本地演示 profile：没有 PostgreSQL 环境时，用 H2 内存库（PostgreSQL 兼容模式）快速启动
+# 启动方式：mvn spring-boot:run -Dspring-boot.run.profiles=demo
+# 注意：正式提交与报告中的数据以 PostgreSQL 为准，此 profile 仅用于界面演示与截图
+server:
+  port: 8080
+
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:campus_library;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:db/h2-schema.sql
+      data-locations: classpath:db/h2-data.sql
+      continue-on-error: false

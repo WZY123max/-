@@ -11,22 +11,22 @@ import java.util.Map;
 public interface StatMapper {
 
     @Select("""
-            select b.title as name, count(*) as value
+            select b.title as name, count(*) as cnt
             from borrow_record r
                      join book b on b.id = r.book_id
             group by b.title
-            order by value desc, b.title
+            order by cnt desc, b.title
             limit 10
             """)
     List<Map<String, Object>> borrowRank();
 
     @Select("""
-            select c.category_name as name, count(*) as value
+            select c.category_name as name, count(*) as cnt
             from borrow_record r
                      join book b on b.id = r.book_id
                      join book_category c on c.id = b.category_id
             group by c.category_name
-            order by value desc, c.category_name
+            order by cnt desc, c.category_name
             """)
     List<Map<String, Object>> categoryFlow();
 

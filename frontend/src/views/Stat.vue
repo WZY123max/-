@@ -16,14 +16,14 @@
           <el-table v-loading="loading" :data="rank" border stripe size="small">
             <el-table-column type="index" label="排名" width="70" align="center" />
             <el-table-column prop="name" label="书名" min-width="240" show-overflow-tooltip />
-            <el-table-column prop="value" label="借阅次数" width="110" align="center">
+            <el-table-column prop="cnt" label="借阅次数" width="110" align="center">
               <template #default="{ row }">
-                <el-tag size="small" type="warning">{{ row.value }}</el-tag>
+                <el-tag size="small" type="warning">{{ row.cnt }}</el-tag>
               </template>
             </el-table-column>
             <el-table-column label="占比" min-width="160">
               <template #default="{ row }">
-                <el-progress :percentage="pct(row.value, maxRank)" :stroke-width="10" :show-text="false" />
+                <el-progress :percentage="pct(row.cnt, maxRank)" :stroke-width="10" :show-text="false" />
               </template>
             </el-table-column>
           </el-table>
@@ -36,9 +36,9 @@
           <div v-for="item in categoryFlow" :key="item.name" class="flow-row">
             <div class="flow-head">
               <span>{{ item.name }}</span>
-              <span class="flow-value">{{ item.value }} 次</span>
+              <span class="flow-value">{{ item.cnt }} 次</span>
             </div>
-            <el-progress :percentage="pct(item.value, maxFlow)" :stroke-width="8" :show-text="false" />
+            <el-progress :percentage="pct(item.cnt, maxFlow)" :stroke-width="8" :show-text="false" />
           </div>
           <el-empty v-if="!categoryFlow.length" description="暂无借阅数据" :image-size="70" />
         </div>
@@ -65,8 +65,8 @@ const cards = [
   { key: 'overdueCount', label: '逾期未还', color: '#f56c6c' }
 ]
 
-const maxRank = computed(() => Math.max(1, ...rank.value.map((i) => Number(i.value))))
-const maxFlow = computed(() => Math.max(1, ...categoryFlow.value.map((i) => Number(i.value))))
+const maxRank = computed(() => Math.max(1, ...rank.value.map((i) => Number(i.cnt))))
+const maxFlow = computed(() => Math.max(1, ...categoryFlow.value.map((i) => Number(i.cnt))))
 
 function pct(value, maxValue) {
   const base = Math.max(1, Number(maxValue))

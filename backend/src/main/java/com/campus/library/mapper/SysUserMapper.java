@@ -22,9 +22,9 @@ public interface SysUserMapper extends BaseMapper<SysUser> {
                      left join sys_role r on r.id = u.role_id
             <where>
                 <if test="keyword != null and keyword != ''">
-                    and (u.username like concat('%', #{keyword}, '%')
-                         or u.real_name like concat('%', #{keyword}, '%')
-                         or u.card_no like concat('%', #{keyword}, '%'))
+                    and (u.username like '%' || #{keyword} || '%'
+                         or u.real_name like '%' || #{keyword} || '%'
+                         or u.card_no like '%' || #{keyword} || '%')
                 </if>
                 <if test="roleCode != null and roleCode != ''">
                     and r.role_code = #{roleCode}

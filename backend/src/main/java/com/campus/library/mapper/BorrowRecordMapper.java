@@ -28,10 +28,10 @@ public interface BorrowRecordMapper extends BaseMapper<BorrowRecord> {
                     and r.user_id = #{userId}
                 </if>
                 <if test="keyword != null and keyword != ''">
-                    and (b.title like concat('%', #{keyword}, '%')
-                         or u.real_name like concat('%', #{keyword}, '%')
-                         or u.card_no like concat('%', #{keyword}, '%')
-                         or r.borrow_no like concat('%', #{keyword}, '%'))
+                    and (b.title like '%' || #{keyword} || '%'
+                         or u.real_name like '%' || #{keyword} || '%'
+                         or u.card_no like '%' || #{keyword} || '%'
+                         or r.borrow_no like '%' || #{keyword} || '%')
                 </if>
                 <if test="overdueOnly != null and overdueOnly">
                     and r.status in ('BORROWED', 'OVERDUE') and r.due_date &lt; current_date
