@@ -160,6 +160,12 @@ public class BorrowService {
         if (!BorrowRecord.STATUS_BORROWED.equals(record.getStatus())) {
             throw new BizException("仅借出中的记录可以续借，已逾期或已归还的记录不能续借");
         }
+        // 定时任务每天凌晨才打逾期标记，这里按应还日期实时判断，避免"已过期但仍显示借出中"的记录被续借
+        if (record.getDueDate().isBefore(LocalDate.now())) {
+            record.setStatus(BorrowRecord.STATUS_OVERDUE);
+            borrowRecordMapper.updateById(record);
+            throw new BizException("该图书已逾期，不能续借，请先归还");
+        }
         int maxRenew = dictService.getInt("borrow_rule", "续借次数上限", 1);
         int renewCount = record.getRenewCount() == null ? 0 : record.getRenewCount();
         if (renewCount >= maxRenew) {
