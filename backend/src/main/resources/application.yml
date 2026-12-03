@@ -1,0 +1,40 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: campus-library
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/campus_library?stringtype=unspecified
+    username: postgres
+    password: postgres
+    hikari:
+      minimum-idle: 2
+      maximum-pool-size: 10
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+# 业务参数（同时可在 sys_dict 表中维护，两者以数据库配置优先）
+library:
+  jwt:
+    secret: campus-library-jwt-secret-key-2026-please-change-in-production
+    expire-hours: 12
+  borrow:
+    default-days: 30
+    renew-days: 15
+    max-renew: 1
+  fine:
+    rate-per-day: 0.20
+    cap-amount: 20.00
