@@ -150,9 +150,10 @@ npm run dev
 
 ## 六、Git 与 CodeUp 提交建议
 
-考核明确要求「分阶段、有意义地提交」，本项目已按开发顺序拆成 9 次提交，历史如下（`git log --oneline` 可直接粘贴到报告附录）：
+考核明确要求「分阶段、有意义地提交」，本项目已按开发顺序拆分提交，关键阶段如下（完整历史见仓库 Commits 页）：
 
 ```
+docs: 报告补充作者姓名、仓库地址与提交记录说明
 docs: 补充已填写的任务书与期末考查报告
 feat: 完成 Vue3 前端页面、路由守卫与接口联调
 feat: 完成图书、借阅、读者与系统管理的业务逻辑与 REST 接口
@@ -164,11 +165,12 @@ feat: 完成数据库表结构设计与初始化数据脚本
 chore: 初始化仓库，添加忽略规则与项目说明
 ```
 
-推送到 CodeUp：
+仓库地址：`https://github.com/WZY123max/-`（main 分支）
+
+推送到远程：
 
 ```bash
-# 先在 codeup.aliyun.com 新建空仓库，然后关联远程地址
-git remote add origin https://codeup.aliyun.com/你的空间/campus-library.git
+git remote add origin <仓库地址>
 git branch -M main
 git push -u origin main
 ```
