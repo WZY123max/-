@@ -150,21 +150,30 @@ npm run dev
 
 ## 六、Git 与 CodeUp 提交建议
 
-考核明确要求「分阶段、有意义地提交」，建议按下列节奏提交（不要把整个项目一次推上去）：
+考核明确要求「分阶段、有意义地提交」，本项目已按开发顺序拆成 9 次提交，历史如下（`git log --oneline` 可直接粘贴到报告附录）：
+
+```
+docs: 补充已填写的任务书与期末考查报告
+feat: 完成 Vue3 前端页面、路由守卫与接口联调
+feat: 完成图书、借阅、读者与系统管理的业务逻辑与 REST 接口
+feat: 引入罚金计算策略模式，支持按天累加与封顶两种规则
+feat: 定义用户、图书、借阅等实体与 MyBatis-Plus 数据访问层
+feat: 实现统一响应、全局异常处理与 JWT 登录鉴权
+chore: 搭建 Spring Boot 工程骨架与 PostgreSQL 数据源配置
+feat: 完成数据库表结构设计与初始化数据脚本
+chore: 初始化仓库，添加忽略规则与项目说明
+```
+
+推送到 CodeUp：
 
 ```bash
-git init
+# 先在 codeup.aliyun.com 新建空仓库，然后关联远程地址
 git remote add origin https://codeup.aliyun.com/你的空间/campus-library.git
-
-git add db/ && git commit -m "feat: 完成数据库表结构设计与初始化脚本"
-git add backend/pom.xml backend/src/main/resources && git commit -m "chore: 搭建 Spring Boot 工程与数据源配置"
-git add backend/src/main/java/com/campus/library/{common,config,security} && git commit -m "feat: 实现统一响应、全局异常与 JWT 登录鉴权"
-git add backend/src/main/java/com/campus/library/{entity,mapper,service,controller} && git commit -m "feat: 完成图书、借阅、读者与系统管理模块"
-git add backend/src/main/java/com/campus/library/strategy && git commit -m "feat: 引入罚金计算策略模式"
-git add frontend/ && git commit -m "feat: 完成 Vue3 前端页面与接口联调"
-git add docs/ README.md && git commit -m "docs: 补充任务书、报告与使用说明"
-git push -u origin master
+git branch -M main
+git push -u origin main
 ```
+
+后续改动的提交遵循同一规范：`feat:` 新功能、`fix:` 修复、`docs:` 文档、`chore:` 构建与配置。
 
 ---
 
